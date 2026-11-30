@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   scan:
-    uses: roleme/workflows/.github/workflows/gitleaks-reusable.yml@2d294af28d13a0acd560494d2d62c9708a46b439 # v2.17.3
+    uses: roleme/workflows/.github/workflows/gitleaks-reusable.yml@716987b984b23f98e8829aafc3051714d2e4a367 # v2.17.4
     permissions:
       contents: read
       pull-requests: read
