@@ -10,4 +10,4 @@ permissions:
 
 jobs:
   zizmor:
-    uses: roleme/workflows/.github/workflows/zizmor-reusable.yml@716987b984b23f98e8829aafc3051714d2e4a367 # v2.17.4
+    uses: roleme/workflows/.github/workflows/zizmor-reusable.yml@ca662616d0028defb4fbb71347671bb7165233b8 # v2.17.5
