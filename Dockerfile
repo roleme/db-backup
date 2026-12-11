@@ -1,6 +1,6 @@
 FROM golang:1.27 AS supercronic
 
-RUN CGO_ENABLED=0 GOBIN=/out go install github.com/aptible/supercronic@v0.2.51
+RUN CGO_ENABLED=0 GOBIN=/out go install github.com/aptible/supercronic@v0.2.52
 
 FROM golang:1.27 AS build
 
