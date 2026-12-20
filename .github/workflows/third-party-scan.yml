@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   third-party:
-    uses: roleme/workflows/.github/workflows/third-party-scan-reusable.yml@08b9c3e2dab0003beaf742586f5038f96d924fac # v2.19.6
+    uses: roleme/workflows/.github/workflows/third-party-scan-reusable.yml@0661bef139db574fae5e042c049f6f0c3ba98b16 # v2.19.7
     permissions:
       contents: read
       issues: write
