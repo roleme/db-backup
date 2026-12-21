@@ -11,4 +11,4 @@ permissions:
 
 jobs:
   validate-renovate:
-    uses: roleme/workflows/.github/workflows/validate-renovate-reusable.yml@0661bef139db574fae5e042c049f6f0c3ba98b16 # v2.19.7
+    uses: roleme/workflows/.github/workflows/validate-renovate-reusable.yml@63972d903695021bc6ad8059e50959930d5515bb # v2.19.8
