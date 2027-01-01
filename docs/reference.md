@@ -182,11 +182,11 @@ A run is killed after `timeout` seconds and pings `/fail`. In central mode, runs
 
 ## Image
 
-Debian with the PostgreSQL 16 client (`pg_dump` for PostgreSQL 16 servers; a server of another major version needs its client added to the `Dockerfile`), `mariadb-dump`, `sqlite3` and `supercronic`, plus the tool itself: one statically linked Go binary, installed as `db-backup`, `db-backup-run` and `entrypoint`. About 157 MB uncompressed; idle memory about 15 MiB; a 205 MB SQLite database backs up and compresses under a 64 MB limit.
+Debian with PostgreSQL 16 and 18 clients (the driver selects the matching `pg_dump` by server major; `psql` 18 verifies both versions; any other major requires its corresponding client in the `Dockerfile`), `mariadb-dump`, `sqlite3` and `supercronic`, plus the tool itself: one statically linked Go binary, installed as `db-backup`, `db-backup-run` and `entrypoint`. Idle memory about 15 MiB; a 205 MB SQLite database backs up and compresses under a 64 MB limit.
 
 ## Development
 
-`go test ./...` runs the unit tests (retention, configuration, schedules, process handling, adapters) without Docker. `tests/run.sh [filter]` builds the image and runs every `test_*` against real PostgreSQL, MySQL and SQLite containers with a mock ping endpoint. It needs Docker with Compose v2. The scheduler (`supercronic`) is built from source in the `Dockerfile` at a pinned version and verified by the Go checksum database; Renovate bumps that version and the builder image.
+`go test ./...` runs the unit tests (retention, configuration, schedules, process handling, adapters) without Docker. `tests/run.sh [filter]` builds the image and runs every `test_*` against real PostgreSQL, MySQL and SQLite containers with a mock ping endpoint. It needs Docker with Compose v2. Set `POSTGRES_TEST_IMAGE=postgres:18` to run the same suite against PostgreSQL 18; CI runs both 16 and 18. The scheduler (`supercronic`) is built from source in the `Dockerfile` at a pinned version and verified by the Go checksum database; Renovate bumps that version and the builder image.
 
 ## Licence
 
